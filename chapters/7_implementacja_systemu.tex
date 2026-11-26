@@ -48,8 +48,8 @@ procesorach wielordzeniowych bez konieczności użycia akceleratorów graficznyc
 \end{table}
 
 \subsection{Warstwa prezentacji (Front-end)}
-Interfejs czytnika zrealizowano jako aplikację jednostronicową (SPA) zestawiono w 
-tabeli~\ref{tab:frontend_libraries}.
+Interfejs czytnika zrealizowano jako aplikację jednostronicową (SPA), której kluczowe zależności
+zestawiono w tabeli~\ref{tab:frontend_libraries}.
 
 \begin{table}[htbp]
     \centering
@@ -69,7 +69,18 @@ tabeli~\ref{tab:frontend_libraries}.
     \end{tabularx}
 \end{table}
 
-
+\subsection{Widoki interfejsu użytkownika}
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/7/widok_glowny.png}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{figures/7/widok_czytania.png}
+  \end{minipage}
+  \caption{Widok główny oraz widok dla odczytywanej książki}
+\end{figure}
 
 \section{Autorska biblioteka do parsowania plików \textit{.epub}}
 Format \textit{.epub} jest ustandaryzowany na poziomie pakietu (struktura kontenera,
@@ -117,7 +128,7 @@ Biblioteka realizuje następujące funkcje:
 
 
 \section{Implementacja mikroserwisu NLP i inferencji modelu}
-Model uczenia maszynowego, jest obsługiwany przez prostą aplikację FastApi. Oprócz predykcji
+Model uczenia maszynowego, jest obsługiwany przez prostą aplikację FastAPI. Oprócz predykcji
 oblicza ona również centroidy, oraz wyznacza przesunięcie i promień centrum środka współrzędnych,
 pokazane na grafice [\ref{fig:centroids}].
 
@@ -169,15 +180,15 @@ W procesie wsadowego przetwarzania zastosowano następujące rozwiązania:
 \end{itemize}
 
 \subsection{Dalsze przetwarzanie na podstawie predykcji}
-Po predykcji wartości wyliczane są kolejne prametry potrzebne do jak najlepszego znalezienia 
+Po predykcji wartości wyliczane są kolejne parametry potrzebne do jak najlepszego znalezienia 
 etykiety.
 
 \subsubsection{Wyliczenie przesunięcia środka skali oraz współczynnika k}
-Aby nie posiadać centroidów poza skalą potrzebne jest przesunięcie punku centralnego osi 
-współrzednych na podstawie 90\% środkowych zdań (pominięte zostają 5 i 95 percentyl).
+Aby nie posiadać centroidów poza skalą potrzebne jest przesunięcie punktu centralnego osi 
+współrzędnych na podstawie 90\% środkowych zdań (pominięte zostają 5 i 95 percentyl).
 
 \begin{lstlisting}[style=pythonStyle, label={lst:cent_func}, caption={
-    Funkcja do obliczania cetrum oraz współczynnika k.
+    Funkcja do obliczania centrum oraz współczynnika k.
 }]
 def fit_model_space(self, pred, lex_ref, lo=5, hi=95, shrink=1.0):
     center = np.median(pred, axis=0)
@@ -189,7 +200,7 @@ def fit_model_space(self, pred, lex_ref, lo=5, hi=95, shrink=1.0):
 
 \subsubsection{Wyliczanie centroidów}
 Przesunięcia centroidów wyliczane są na podstawie bazy dla etykiety podanej w tabeli 
-[\ref{tab:emotion_table}] oraz centrum układu i współczynnika k policznych wcześniej. Następnie 
+[\ref{tab:emotion_table}] oraz centrum układu i współczynnika k policzonych wcześniej. Następnie 
 przesuwane są w przestrzeni predykcji dzięki funkcji
 \begin{lstlisting}[style=pythonStyle, label={lst:cetroid_func}, caption={
     Funkcja obliczająca centroidy dla podanych etykiet.
@@ -231,7 +242,7 @@ async def upload_epub(file: UploadFile, tasks: BackgroundTasks, session: Session
 \subsection{Bezpieczeństwo strumieniowania i zapisu plików}
 Warstwa serwisowa pobiera pliki dzieląc je na fragmenty wraz z limitem do 50MB.
 \begin{lstlisting}[style=pythonStyle, label={lst:chunking}, caption={
-    Sposób podziału na fragmenty i zabezpieczenie przez za dużymi plikami.
+    Sposób podziału na fragmenty i zabezpieczenie przez zbyt dużymi plikami.
 }]
     ...
     size = 0
@@ -251,7 +262,7 @@ Warstwa serwisowa pobiera pliki dzieląc je na fragmenty wraz z limitem do 50MB.
 
 \subsection{Zadanie czyszczące}
 Aplikacja sama zajmuje się czyszczeniem nieużywanych rekordów, aby nie zajmować miejsca bez obsługi
-kont czy logowania. Działa to dzięki wbudowanemu mechanizmowi FastApi, asynccontextmanager, który
+kont czy logowania. Działa to dzięki wbudowanemu mechanizmowi FastAPI, asynccontextmanager, który
 uruchamia różne serwisy w tle.
 \begin{lstlisting}[style=pythonStyle]
 @asynccontextmanager
@@ -293,7 +304,7 @@ def cleanup(day_number: int):
         session.commit()
 \end{lstlisting}
 
-\subsection{Mechinzm obsługi Ciasteczek}
+\subsection{Mechanizm obsługi Ciasteczek}
 Poprzez brak logowania użytkownicy rozpoznawani są za pomocą \textit{Cookies} (Ciasteczek),
 tworzonych przy otworzeniu strony. Następnie weryfikowane one są dla każdej transakcji.
 \begin{lstlisting}[style=pythonStyle, label={lst:cookies_init}, caption={
@@ -313,7 +324,7 @@ def init_session(response: Response, sid: str | None = Cookie(default=None, alia
     return {"ok": True}
 \end{lstlisting}
 Następnie ciasteczka są weryfikowane przez funkcję wstrzykiwaną w metody punktów końcowych za 
-pomocą funkcjonalności biblioteki FastApi, \textit{Annotated}.
+pomocą funkcjonalności biblioteki FastAPI, \textit{Annotated}.
 \begin{lstlisting}[style=pythonStyle, label={lst:cookie_check}, caption={
     Funkcja sprawdzająca nagłówek.
 }]
@@ -387,9 +398,6 @@ W przyjętej implementacji warstwy persystencji kluczowe znaczenie mają następ
 \end{itemize}
 
 \subsection{Wybór etykiety emocji na podstawie predykcji}
-Logika wyboru etykiety polega na dobraniu udpowiedniego centroida dla predykcji do zdań przesłanych
-z warstwy prezentacji. 
-
 Logika wyboru etykiety realizowana jest w punkcie końcowym \textit{POST /predictions/\{job\_id\}}
 i składa się z dwóch głównych faz: klasyfikacji pojedynczych zdań oraz globalnej agregacji w oknie.
 
@@ -425,7 +433,7 @@ etykiety:
     \end{figure}
     \FloatBarrier
     Do predykcji emocji następnie używany jest najpopularniejszy wynik (calm), jego 
-    pewność (29\%), oraz margines od ostatniego najpopularniejszego (ok. 6 punktów procentowych).
+    pewność (29\%), oraz margines względem drugiego najpopularniejszego nastroju (ok. 6 punktów procentowych).
 \end{enumerate}
 
 \subsubsection{Statystyczna agregacja i estymacja pewności}
@@ -449,9 +457,6 @@ def decide_label(label_count: dict):
 \end{lstlisting}
 
 \section{Przykłady testów jednostkowych, integracyjnych i \textit{end-to-end}}
-Dla poprawności działania systemu zastosowano testy jednostkowe oraz integracyjne we
-wszytskich modułach oraz testy end-to-end (testy kompleksowe) w warstwie prezentacji.
-
 \subsection{Warstwa serwisowa}
 \begin{lstlisting}[style=pythonStyle, label={lst:backend_unit}, caption={
     Przykład testów jednostkowych w backendzie.
@@ -524,7 +529,7 @@ def test_fit_model_space_median():
 \end{lstlisting}
 
 \subsection{Warstwa prezentacji}
-\begin{lstlisting}[style=pythonStyle, label={lst:frontend_unit}, caption={
+\begin{lstlisting}[style=typescriptStyle, label={lst:frontend_unit}, caption={
     Przykład testów jednostkowych w warstwie prezentacji.
 }]
 describe('formatFileName', () => {
@@ -537,7 +542,7 @@ describe('formatFileName', () => {
   });
 \end{lstlisting}
 
-\begin{lstlisting}[style=pythonStyle, label={lst:frontend_integ}, caption={
+\begin{lstlisting}[style=typescriptStyle, label={lst:frontend_integ}, caption={
     Przykład testów integracyjnych dla warstwy prezentacji.
 }]
 describe('FileUpload', () => {
@@ -553,7 +558,7 @@ describe('FileUpload', () => {
   });
 \end{lstlisting}
 
-\begin{lstlisting}[style=pythonStyle, label={lst:frontend_integ}, caption={
+\begin{lstlisting}[style=typescriptStyle, label={lst:frontend_e2e}, caption={
     Przykład testów end-to-end dla warstwy prezentacji.
 }]
 test.describe.serial('Book Reader full-stack flow', () => {

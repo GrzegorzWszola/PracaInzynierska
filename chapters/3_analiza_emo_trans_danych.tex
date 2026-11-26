@@ -53,7 +53,7 @@ VAD słów występujących w tekście. Takie podejście, nazywane workiem słów
 words}), ma jednak tę wadę, że pomija kolejność słów, wieloznaczność i negację. Wyniki
 eksperymentów (Tabela~\ref{tab:lexicon_vs_st}) pokazują, że zamrożony model osadzeń zdań (ang.
 \textit{frozen sentence embedder}) osiąga znacznie niższy błąd niż podejście oparte na
-leksykonie. % TODO: wstawić liczby i metrykę
+leksykonie.
 
 \section{EmoBank}
 EmoBank~\cite{buechel-hahn-2017-emobank} to zbiór około 10 tysięcy angielskich zdań, z których
@@ -72,7 +72,7 @@ co może negatywnie wpłynąć na wynik modelu.
   \centering
   \caption[Rozkład gatunków w zbiorze EmoBank]{Rozkład gatunków tekstu w zbiorze
           EmoBank przed i po filtrowaniu. SE07 oznacza korpus nagłówków prasowych
-          z zadania SemEval-2007 (\textit{Affective Text}), a MASC --- zróżnicowany
+          z zadania SemEval-2007 (\textit{Affective Text}), a MASC zróżnicowany
           gatunkowo podzbiór korpusu OANC (\textit{Manually Annotated Sub-Corpus}).
           Źródło: \cite{buechel-hahn-2017-emobank}.}
   \label{tab:emobank_genres}
@@ -153,7 +153,7 @@ wersji dla pobudzenia (ang. \textit{arousal}) oraz dominacji (ang. \textit{domin
 bardziej zbalansowanego przewidywania wartościowości polecamy predykcje NRCBERT”} (tłum.~własne)
 ~\cite[s.~9776]{piper-budac-2025-cr4}. Podczas badań każdy z badanych mógł opisać dane zdanie
 więcej niż jedną emocją, dlatego dla trenowania swojego modelu kilka adnotacji w ramach jednego
-zdania przez jednego badanego musiały zostać uśrednione. Według zaleceń autorów do trenowania
+zdania przez jednego badanego musiało zostać uśrednionych. Według zaleceń autorów do trenowania
 modelu zostały użyte BERT\_V, oraz A i D pochodzące z NRC. Finalny zbiór danych użyty do trenowania,
 testowania i porównania modeli wyglądał następująco:
 
@@ -174,7 +174,8 @@ testowania i porównania modeli wyglądał następująco:
   \end{tabular}
 \end{table}
 Kolumna V pozostała dla późniejszych testów i porównania modeli między sobą. Po transformacjach
-zbiór posiada $38\,209$ wierszy zredukowanych z ponad $200\,000$ adnotacji, poprzez agregacje ocen użytkowników w kontekście jednego zdania oraz odrzuceniu rekordów bez etykiet, co po losowym
+zbiór posiada $38\,209$ wierszy zredukowanych z ponad $200\,000$ adnotacji, poprzez agregację ocen 
+użytkowników w kontekście jednego zdania oraz odrzucenie rekordów bez etykiet, co po losowym
 podzieleniu zbioru na standardowe podzbiory daje:
 \begin{table}[htbp]
   \centering
@@ -197,7 +198,7 @@ podzieleniu zbioru na standardowe podzbiory daje:
 Do dalszych prac wybrano zbiór CR4-NarrEmote. Jego zaletą jest pochodzenie
 tekstów, czyli literatura narracyjna, bliska domenie aplikacji, oraz większy
 rozmiar po przygotowaniu danych ($38\,209$ wobec $10\,063$ wierszy). Do porównania użyto również
-badania jakości z modeli na podstawie metryk wspomnianych w (sekcji~\ref{sec:metrics}) jak widać
+badania jakości z modeli na podstawie metryk wspomnianych w (sekcji~\ref{sec:metrics}). Jak widać
 CR4-narr ma lepsze wyniki w większości z badanych metryk (tabela~\ref{tab:results_cr4} oraz 
 tabela~\ref{tab:results_emobank}). Zbiór GoEmotions pominięto, ponieważ jego etykiety to dyskretne
 kategorie emocji, a nie wymiary VAD, co wymagałoby dodatkowej konwersji.
@@ -282,6 +283,6 @@ kategorie emocji, a nie wymiary VAD, co wymagałoby dodatkowej konwersji.
 Wybrany zbiór ma jednak istotne ograniczenia. Największym z nich jest
 jednojęzyczność: oba rozważane zbiory są anglojęzyczne, więc zastosowanie
 modelu do polskich e-booków wymaga tłumaczenia tekstu lub modelu
-wielojęzycznego Po drugie, zbiór zawiera oceny pojedynczych zdań, a aplikacja analizuje ciągły
+wielojęzycznego. Po drugie, zbiór zawiera oceny pojedynczych zdań, a aplikacja analizuje ciągły
 tekst, więc wpływ kontekstu nie jest bezpośrednio mierzony. Wreszcie, oceny
-emocji są subiektywne i mogą zależeć od kultury annotatorów.
+emocji są subiektywne i mogą zależeć od kultury adnotatorów.

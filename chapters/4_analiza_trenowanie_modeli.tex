@@ -1,5 +1,5 @@
 \chapter{Modele uczenia maszynowego i eksperymenty}
-Dobór odpowiedniego modelu uczenia maszynowego ma duży wpływ na jakoś ostatecznej predykcji, dlatego
+Dobór odpowiedniego modelu uczenia maszynowego ma duży wpływ na jakość ostatecznej predykcji, dlatego
 przeprowadzenie odpowiednich eksperymentów i sprawdzenie jakości inferencji 
 (ang.~\textit{inference}) jest istotnym czynnikiem późniejszego działania aplikacji. 
 
@@ -49,7 +49,7 @@ sprawdzi się w budowanej aplikacji.
 
 \subsection{Plan eksperymentów}
 \subsubsection{Środowisko testowe}
-Badania wykonane były wykonywane w środowisku WSL (Windows Subsystem for Linux), komputerze o
+Badania były wykonywane w środowisku WSL (Windows Subsystem for Linux), komputerze o
 podanej specyfikacji:
 \begin{itemize}
     \item Procesor: AMD Ryzen 7 9800x3D
@@ -57,8 +57,7 @@ podanej specyfikacji:
     \item 32GB pamięci RAM DDR5 (20GB przypisane do WSL)
 \end{itemize}
 
-Testy przeprowadzono za pomocą skryptów w języku Python, dostępnych w kodzie
-źródłowym aplikacji (katalog \textit{app/ml-engine/tests})~\cite{moja_praca}.
+Testy przeprowadzono za pomocą skryptów w języku Python.
 Każdy skrypt miał prostą strukturę i odpowiadał jednemu przebiegowi potoku
 przetwarzania (rys.~\ref{fig:sentence_pipeline}): wczytaniu danych, przygotowaniu
 cech, treningowi, predykcji i obliczeniu metryk.
@@ -188,19 +187,20 @@ dostrojony na miliardzie par treningowych (pary jednostek tekstowych mające pok
 powiązania semantyczne). Dane na których został dostrojony to głównie komentarze z portalu 
 \textit{Reddit} (ok. $70\%$), dlatego domena językowa nie jest idealna dla rozwiązywanego problemu.
 
-Model przyjmuje zdanie (do $256$ tokenów, dłuższe tekst jest ucinany) i zamienia je
+Model przyjmuje zdanie (do $256$ tokenów, dłuższy tekst jest obcinany) i zamienia je
 na wektor $384$ liczb zmiennoprzecinkowych, który jest wejściem dla modeli
-regresyjnych. Jego dużym atutem tego jest jego szybkość w porównaniu z innymi wspomnianymi 
+regresyjnych. Dużym atutem tego modelu jest jego szybkość w porównaniu z innymi wspomnianymi 
 modelami (tabela \ref{tab:sentece_trans_comp}), gdzie wykazuje niższy czas o ok. $56\%$ od mpnet 
-(sekcja all-mpnet-base-v2 [\ref{sec:all_mpnet}]) i o ok. $37\%$ od bge (sekcja bge-base-en-v1.5 [\ref{sec:bge_base}]), Ma również o ok. $50\%$ niższe zużycie pamięci RAM oraz ok. $70\%$ pamięcie VRAM 
+(sekcja all-mpnet-base-v2 [\ref{sec:all_mpnet}]) i o ok. $37\%$ od bge (sekcja bge-base-en-v1.5 [\ref{sec:bge_base}]),
+cehuje się również o ok. $50\%$ niższym zużyciem pamięci RAM oraz ok. $70\%$ niższym zużyciem pamięci VRAM 
 niż obydwa porównywane modele. 
 
 \subsubsection{all-mpnet-base-v2}
 \label{sec:all_mpnet}
 Większy model bazowany na \textit{microsoft/mpnet-base}, podobnie do \textit{MiniLm-L6} został
 dostrojony na miliardzie par treningowych~\cite{mpnet}, jednak pozwala on na wejście dłuższych form 
-(384 znaki przed ucięciem), oraz na wyjściu podaje wektor $768$ liczb zmiennoprzecinkowych co 
-poprawia precyzje modeli regresyjnych kosztem czasu działania (tabela~\ref{tab:sentece_trans_comp})
+(384 znaki przed ucięciem), oraz na wyjściu podaje wektor $768$ liczb zmiennoprzecinkowych, co 
+poprawia precyzje modeli regresyjnych kosztem czasu działania (tabela~\ref{tab:sentece_trans_comp}).
 
 W eksperymentach (tabela~\ref{tab:embedding_quality_comp}) model
 all-mpnet-base-v2 z regresją Ridge osiągnął CCC równe $0{,}5932$, czyli
@@ -311,7 +311,7 @@ tabeli~\ref{tab:embedding_quality_comp_deberta}.
     \caption{Porównanie wydajności rozważanych modeli}
     \begin{tabular}{l l p{3.7cm} p{3.7cm}}
         \toprule
-        \textbf{Nazwa modelu} & \textbf{Czas [s]} & \textbf{Maksymalne zużycie pamięci RAM [kB]} & \textbf{Maksymalne zużycie pamięci VRAM [kB]} \\
+        \textbf{Nazwa modelu} & \textbf{Czas [s]} & \textbf{Maksymalne zużycie pamięci RAM [kB]} & \textbf{Maksymalne zużycie pamięci VRAM [MB]} \\
         \midrule
         \textbf{all-MiniLM-L6-v2}  & $15{,}93$ & $48\,874{,}57$  & $296{,}83$ \\
         \textbf{all-mpnet-base-v2} & $36{,}22$ & $100\,321{,}43$ & $1\,412{,}90$ \\

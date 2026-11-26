@@ -16,11 +16,10 @@ Docker, co zapewni skalowalność systemu i ułatwi jego wdrożenie.
 Projekt oraz implementacja uniwersalnej aplikacji do odczytu e-booków umożliwiającej automatyczny
 dobór muzyki ambientowej w zależności od aktualnie prezentowanej treści. Realizacja pełnego stosu
 technologicznego (full-stack) systemu: warstwy prezentacji (technologia React.js lub alternatywna) -
-zapewnia interfejs czytnika obsługujący formaty EPUB/PDF; logiki biznesowej (technologia
-FastAPI/Python) - integruje potok przetwarzania języka naturalnego (NLP), w którym model Sentence
-Transformer dokonuje ekstrakcji cech tekstu (embedding), a wytrenowany klasyfikator
-XGBoost/LightGBM przypisuje mu określony nastrój; warstwy danych - optymalizacja wydajności
-aplikacji poprzez udostępnianie informacji o utworach w relacyjnej bazie SQLite, natomiast plików
+zapewnia interfejs czytnika obsługujący formaty EPUB; logiki biznesowej (technologia
+FastAPI/Python) - integruje potok przetwarzania języka naturalnego (NLP), w którym model DeBERTa
+dokonuje ekstrakcji cech tekstu (embedding) oraz przypisuje mu określony nastrój; warstwy danych - 
+optymalizacja wydajności aplikacji poprzez udostępnianie informacji o utworach w relacyjnej bazie SQLite, natomiast plików
 audio za pośrednictwem wydajnego serwera statycznego Nginx. Podejmowanie decyzji o zmianie
 ścieżki dźwiękowej na podstawie analizy statystycznej wyjścia modelu (thresholding) oraz dokonanej
 oceny poziomu emocjonalnego aktualnie odtwarzanego fragmentu tekstu (eliminacja zbyt częstych
@@ -29,8 +28,12 @@ zmian muzyki). Wdrożenie systemu z użyciem technologii Docker oraz środowiska
 wykorzystaniem testów jednostkowych, integracyjnych i funkcjonalnych E2E. Analiza wyników testów
 oraz wnioski. 
 
-\section{Wykorzystanie AI}
-W trakcie realizacji pracy wykorzystano modele językowe Claude Sonnet (Anthropic) oraz Gemini (Google) jako wsparcie w procesie tworzenia oprogramowania i redagowania dokumentacji. Narzędzia te były używane w szczególności do: wyszukiwania i syntezy informacji na temat wykorzystywanych technologii (React, FastAPI, biblioteki uczenia maszynowego); wsparcia w roli asystenta programisty (\textit{pair programming}) przy pisaniu fragmentów kodu, które następnie były dogłębnie analizowane, testowane i w razie potrzeby modyfikowane. Nauki nowych technologii i wcześniej nieznanych wzorców projektowych. Generowania wstępnych szkiców dokumentacji technicznej kodu oraz propozycji scenariuszy testowych, które zostały zweryfikowane i dostosowane do rzeczywistych wymagań systemu. Cały kod źródłowy został napisany samodzielnie lub zredagowany po dogłębnym zrozumieniu jego działania.
+\section{Wykorzystanie narzędzi sztucznej inteligencji}
+W trakcie realizacji pracy wykorzystano duże modele językowe Claude Sonnet (Anthropic) oraz Gemini (Google) jako
+wsparcie w procesie tworzenia oprogramowania i redagowania dokumentacji. Narzędzia te pełniły rolę asystenta
+programisty (\textit{pair programming}) i były wykorzystywane do wyszukiwania informacji technicznych, nauki
+wzorców projektowych, implementacji scenariuszy testowych, tworzenia podstawowych komponentów
+oraz formalizacji konceptów matematycznych użytych w potoku danych.
 
 \section{Zakres i układ pracy}
 Zakres pracy obejmuje analizę rynku czytników, przygotowanie zbiorów
@@ -40,7 +43,7 @@ muzyką.
 
 Praca składa się z dziewięciu rozdziałów i jest podzielona na dwie części. Pierwsza część zawiera
 głównie różnego rodzaju analizy i skupia się na badaniach i wiedzy teoretycznej. Druga część zawiera
-opis architektury, plan oraz implementacje aplikacji. Całość zamyka omówienie przeprowadzonych 
+opis architektury, plan oraz implementację aplikacji. Całość zamyka omówienie przeprowadzonych 
 testów oraz podsumowanie zrealizowanych celów.
 
 

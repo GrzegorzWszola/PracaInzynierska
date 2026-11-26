@@ -43,7 +43,7 @@ System udostępnia następujące funkcje:
           przez Administratora.
 \end{itemize}
 W~obecnej wersji system obsługuje książki w~języku angielskim w formacie epub ze strony
-Standard E-books\cite{StandardEbooks}
+Standard E-books \cite{StandardEbooks}
 
 \subsection{Główne komponenty i~ich współpraca}
 \begin{itemize}
@@ -120,7 +120,7 @@ Standard E-books\cite{StandardEbooks}
       procesowania.
       \item[\textbf{PU3:}] Usunięcie książki z biblioteki przez użytkownika. 
       \item[\textbf{PU4:}] Otwarcie i lektura książki w specjalnym oknie.
-      \item[\textbf{PU5:}] Nawigacja po stronach za pomocą odopwiednich przycisków lub menu po 
+      \item[\textbf{PU5:}] Nawigacja po stronach za pomocą odpowiednich przycisków lub menu po 
       rozdziałach
       \item[\textbf{PU6:}] Automatyczne odtwarzanie i zmiana utworów w tle w
       oparciu o wykryty nastrój czytanej treści.
@@ -146,9 +146,9 @@ Standard E-books\cite{StandardEbooks}
 \begin{enumerate}
       \item Po otworzeniu książki do czytania, do warstwy serwerowej wysyłane są indeksy aktualnych
       oraz przyszłych zdań.
-      \item Aplikacja serwerowa analizuje dane zdania i porównuje je  z wygenerowaymi wcześniej
+      \item Aplikacja serwerowa analizuje dane zdania i porównuje je  z wygenerowanymi wcześniej
       wartościami emocji dla danego tekstu.
-      \item Warstwa serwerowa zwraca etykietę emocji oraz jej tzw. pewność, na podstawie, której
+      \item Warstwa serwerowa zwraca etykietę emocji oraz jej tzw. pewność, na podstawie której
       dobierany jest utwór w warstwie prezentacji.
       \item Warstwa prezentacji dobiera utwór oraz odtwarza go ze statycznego serwera.
 \end{enumerate}
@@ -240,7 +240,7 @@ zostały przykłady budowy takich zapytań.
 \begin{lstlisting}[style=jsonStyle, caption={
       Plik zawiera predykcje \textit{VAD} dla każdego id zdania, obliczone centroidy dla etykiet, 
       przesunięcie środka skali, oraz promień neutralności.
-}, label{lst:json_vad}]
+}, label={lst:json_vad}]
 {
     "meta": {
         "model_name": "deberta-vad-seed42",
@@ -294,7 +294,7 @@ zostały przykłady budowy takich zapytań.
       ...
 \end{lstlisting}
 
-\subsubsection{Zapytanie i odpowiedź serwera zawierający etykietę emocji}
+\subsubsection{Zapytanie i odpowiedź serwera zawierające etykietę emocji}
 \begin{lstlisting}[style=jsonStyle, caption={
       Zapytanie i odpowiedź serwera na zapytanie \textit{/predictions/{job\_id}}, przekazujące etykietę emocji
       pewność oraz różnice od drugiej najpewniejszej odpowiedzi
@@ -337,7 +337,7 @@ prezentacji}
 \section{Metoda połączenia modelu uczenia maszynowego z aplikacją}
 Aplikacja łączy się z modelem poprzez sieć. Kontener zawierający obsługę modelu uczenia maszynowego
 jak i całą logikę z nim związaną udostępnia \textit{endpoint}, który otrzymuje \textit{.json}
-zawierający przeprocesowaną książke, a następnie zwraca nowy plik zawierający predykcje wartości
+zawierający przeprocesowaną książkę, a następnie zwraca nowy plik zawierający predykcje wartości
 dla każdego ze zdań w książce oraz dodatkowe parametry. Taki sposób procesowania przyspiesza późniejsze predykcje kosztem
 dłuższego oczekiwania wstępnego.
 \begin{figure}[htbp]
@@ -352,14 +352,14 @@ dłuższego oczekiwania wstępnego.
 Warstwa prezentacji pobiera muzykę bezpośrednio ze statycznego serwera nginx. Aby mieć możliwość
 odtwarzania kolejnego utworu z tego samego nastroju, serwer przy starcie generuje plik 
 \textit{"manifest.json"} zawierający indeks utworów, serwowaną ścieżkę, oraz jego nastrój. Warstwa
-prezentacji pobiera, ten plik przy uruchomieniu w przeglądarce, a następnie używa go do śledzenia
+prezentacji pobiera ten plik przy uruchomieniu w przeglądarce, a następnie używa go do śledzenia
 ostatnio odtwarzanych utworów. Dzięki takiemu rozwiązaniu obraz kontenera frontendu nie zawiera 
 plików audio, muzyka przechowywana jest wyłącznie w wolumenie serwera nginx. Pozwala to na łatwe 
 dodawanie i usuwanie utworów bez ponownego budowania i uruchamiania warstwy prezentacji.
 \begin{figure}[htbp]
       \center
       \includegraphics[width=0.6\linewidth]{figures/5/flow_56.png}
-      \caption{Diagram przepływu pomiędzy warstwą prezentacji, a serwerem statycznym}
+      \caption{Diagram przepływu pomiędzy warstwą prezentacji a serwerem statycznym}
       \label{fig:flowdiagram_frontend_nginx}
 \end{figure}
 
