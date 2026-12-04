@@ -1,6 +1,6 @@
 \chapter{Implementacja systemów}
 \section{Wybór środowiska programistycznego i bibliotek}
-W celu zapewnienia wysokiej wydajności, asynchroniczności przetwarzania oraz modułowości systemu, do implementacji poszczególnych komponentów dobrano nowoczesny stos technologiczny.
+W celu zapewnienia wysokiej wydajności, asynchroniczności przetwarzania oraz modułowości systemu do implementacji poszczególnych komponentów dobrano nowoczesny stos technologiczny.
 Architektura opiera się na językach Python 3.12 (warstwy serwerowe i uczenie maszynowe) oraz TypeScript (warstwa interfejsu użytkownika).
 
 \subsection{Warstwa serwerowa (Back-end)}
@@ -20,7 +20,7 @@ struktur danych i generowanie dokumentacji OpenAPI. Zestawienie kluczowych bibli
         SQLModel & 0.0.22+ & Warstwa mapowania obiektowo-relacyjnego (ORM) łącząca biblioteki SQLAlchemy oraz Pydantic; obsługa schematu bazy danych. \\
         HTTPX & 0.28+ & W pełni asynchroniczny klient HTTP służący do komunikacji pomiędzy serwerem aplikacyjnym a mikroserwisem NLP. \\
         python-multipart & 0.0.12+ & Obsługa przesyłania strumieniowego wieloczęściowych formularzy HTTP (\textit{multipart/form-data}) podczas wgrywania plików EPUB. \\
-        book-parser & repozytorium GitHub & Autorska biblioteka pytonowa odpowiadająca za ekstrakcję tekstu ze standardu EPUB oraz podział treści na rozdziały, akapity i
+        book-parser & repozytorium GitHub & Autorska biblioteka napisana w języku Python odpowiadająca za ekstrakcję tekstu ze standardu EPUB oraz podział treści na rozdziały, akapity i
         zdania. \\
         \bottomrule
     \end{tabular}
@@ -38,10 +38,10 @@ procesorach wielordzeniowych bez konieczności użycia akceleratorów graficznyc
         \toprule
         \textbf{Biblioteka} & \textbf{Wersja} & \textbf{Rola w systemie} \\
         \midrule
-        PyTorch & 2.5+ (CPU-only) & Podstawowe środowisko obliczeń tensorowych; uruchamianie modelu transformer w trybie ewaluacyjnym na wątkach CPU. \\
-        Transformers & 4.46+ & Biblioteka firmy Hugging Face; ładowanie wag architektury DeBERTa-v3 oraz obsługa wielowątkowej tokenizacji tekstu. \\
-        SentencePiece & 0.2+ & Biblioteka do subwordowej tokenizacji tekstu, wymagana przez tokenizer modelu DeBERTa. \\
-        NumPy & 2.1+ & Wektoryzacja operacji matematycznych: obliczanie mediany, rozstępów percentylowych, odległości euklidesowych oraz adaptacji centroidów w przestrzeni
+        PyTorch~\cite{pytorch_docs} & 2.5+ (CPU-only) & Podstawowe środowisko obliczeń tensorowych; uruchamianie modelu transformer w trybie ewaluacyjnym na wątkach CPU. \\
+        Transformers~\cite{hf_transformers_docs} & 4.46+ & Biblioteka firmy Hugging Face; ładowanie wag architektury DeBERTa-v3 oraz obsługa wielowątkowej tokenizacji tekstu. \\
+        SentencePiece~\cite{sentence_transformer_docs} & 0.2+ & Biblioteka do subwordowej tokenizacji tekstu, wymagana przez tokenizer modelu DeBERTa. \\
+        NumPy~\cite{numpy_docs} & 2.1+ & Wektoryzacja operacji matematycznych: obliczanie mediany, rozstępów percentylowych, odległości euklidesowych oraz adaptacji centroidów w przestrzeni
         VAD. \\
         \bottomrule
     \end{tabularx}
@@ -59,29 +59,32 @@ zestawiono w tabeli~\ref{tab:frontend_libraries}.
         \toprule
         \textbf{Narzędzie / Biblioteka} & \textbf{Wersja} & \textbf{Rola w systemie} \\
         \midrule
-        React & 19.3 & Deklaratywna biblioteka do budowy dynamicznego interfejsu użytkownika w architekturze komponentowej. \\
-        TypeScript & 5.7+ & Silnie typowany nadzbiór języka JavaScript gwarantujący spójność struktur danych książki i modeli nastroju. \\
-        Vite & 6.0+ & Nowoczesne środowisko uruchomieniowe i bundler kodu źródłowego oparte na natywnych modułach ES (\textit{ES Modules}). \\
-        HTML5 Audio API & standard W3C & Natywny interfejs przeglądarki internetowej sterujący obiektami dźwiękowymi, wykorzystany do realizacji równomocowego miksowania
+        React~\cite{React} & 19.3 & Deklaratywna biblioteka do budowy dynamicznego interfejsu użytkownika w architekturze komponentowej. \\
+        TypeScript\cite{ts_docs} & 5.7+ & Silnie typowany nadzbiór języka JavaScript gwarantujący spójność struktur danych książki i modeli nastroju. \\
+        Vite~\cite{Vite} & 6.0+ & Nowoczesne środowisko uruchomieniowe i bundler kodu źródłowego oparte na natywnych modułach ES (\textit{ES Modules}). \\
+        HTML5 Audio API~\cite{webaudio} & standard W3C & Natywny interfejs przeglądarki internetowej sterujący obiektami dźwiękowymi, wykorzystany do realizacji równomocowego miksowania
         utworów. \\
-        ResizeObserver API & standard W3C & Interfejs nasłuchujący zmian wymiarów kontenera czytnika, niezbędny do dynamicznego przeliczania podziału tekstu na strony. \\
+        ResizeObserver API~\cite{resizeobserver} & standard W3C & Interfejs nasłuchujący zmian wymiarów kontenera czytnika, niezbędny do dynamicznego przeliczania podziału tekstu na strony. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \subsection{Widoki interfejsu użytkownika}
 \begin{figure}[htbp]
-  \centering
-  \begin{minipage}{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/7/widok_glowny.png}
-  \end{minipage}
-  \hfill
-  \begin{minipage}{0.48\textwidth}
-    \includegraphics[width=\linewidth]{figures/7/widok_czytania.png}
-  \end{minipage}
-  \caption{Widok główny oraz widok dla odczytywanej książki}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/7/widok_glowny.png}
+    \caption{Widok główny aplikacji}
+    \label{fig:main_app_look}
 \end{figure}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/7/widok_czytania.png}
+    \caption{Widok odczytywanej książki}
+    \label{fig:reading_view}
+\end{figure}
+
+\FloatBarrier
 \section{Autorska biblioteka do parsowania plików \textit{.epub}}
 Format \textit{.epub} jest ustandaryzowany na poziomie pakietu (struktura kontenera,
 plik OPF, spis treści), jednak treść rozdziałów zapisana jest w dowolnym znaczniku
@@ -128,9 +131,9 @@ Biblioteka realizuje następujące funkcje:
 
 
 \section{Implementacja mikroserwisu NLP i inferencji modelu}
-Model uczenia maszynowego, jest obsługiwany przez prostą aplikację FastAPI. Oprócz predykcji
-oblicza ona również centroidy, oraz wyznacza przesunięcie i promień centrum środka współrzędnych,
-pokazane na grafice [\ref{fig:centroids}].
+Model uczenia maszynowego jest obsługiwany przez prostą aplikację FastAPI. Oprócz predykcji
+oblicza ona również centroidy oraz wyznacza przesunięcie i promień centrum środka współrzędnych,
+pokazane na rysunku \ref{fig:centroids}.
 
 \subsection{Wsadowa inferencja}
 
@@ -139,7 +142,7 @@ tysięcy pojedynczych zdań. Sekwencyjne przekazywanie fragmentów tekstu do mod
 (pojedynczo w pętli) generowałoby ogromny narzut komunikacyjny interpretera języka Python oraz 
 uniemożliwiało efektywne wykorzystanie instrukcji wektorowych procesora. 
 
-W celu optymalizacji czasu analizy, w klasie \textit{VADPredictor} (plik \textit{vad\_predictor.py}) 
+W celu optymalizacji czasu analizy w klasie \textit{VADPredictor} (plik \textit{vad\_predictor.py}) 
 zaimplementowano mechanizm \textbf{inferencji wsadowej} (ang. \textit{batch inference}), 
 którego implementację przedstawiono na listingu~\ref{lst:batch_inference}.
 
@@ -184,11 +187,11 @@ Po predykcji wartości wyliczane są kolejne parametry potrzebne do jak najlepsz
 etykiety.
 
 \subsubsection{Wyliczenie przesunięcia środka skali oraz współczynnika k}
-Aby nie posiadać centroidów poza skalą potrzebne jest przesunięcie punktu centralnego osi 
-współrzędnych na podstawie 90\% środkowych zdań (pominięte zostają 5 i 95 percentyl).
+Aby centroidy mieściły się w skali, należy przesunąć środek układu współrzędnych
+na podstawie 90\% środkowych zdań (pominięte zostają 5 i 95 percentyl).
 
 \begin{lstlisting}[style=pythonStyle, label={lst:cent_func}, caption={
-    Funkcja do obliczania centrum oraz współczynnika k.
+    Funkcja do obliczania centrum oraz współczynnika k
 }]
 def fit_model_space(self, pred, lex_ref, lo=5, hi=95, shrink=1.0):
     center = np.median(pred, axis=0)
@@ -200,10 +203,10 @@ def fit_model_space(self, pred, lex_ref, lo=5, hi=95, shrink=1.0):
 
 \subsubsection{Wyliczanie centroidów}
 Przesunięcia centroidów wyliczane są na podstawie bazy dla etykiety podanej w tabeli 
-[\ref{tab:emotion_table}] oraz centrum układu i współczynnika k policzonych wcześniej. Następnie 
+\ref{tab:emotion_table} oraz centrum układu i współczynnika k policzonych wcześniej. Następnie 
 przesuwane są w przestrzeni predykcji dzięki funkcji
 \begin{lstlisting}[style=pythonStyle, label={lst:cetroid_func}, caption={
-    Funkcja obliczająca centroidy dla podanych etykiet.
+    Funkcja obliczająca centroidy dla podanych etykiet
 }]
 def fit_centroids(self, cents_lex, center, k):
     return {name: center + np.asarray(c) * k for name, c in cents_lex.items()}
@@ -214,9 +217,9 @@ Strefa neutralna jest zdefiniowana jako koło o środku w punkcie $\mathbf{m}$
 (środek przestrzeni modelu) w płaszczyźnie valence--arousal. Jej promień
 wyznaczany jest z danych: dla każdego zdania liczona jest odległość euklidesowa
 jego predykcji od środka, a promień przyjmuje się jako wybrany percentyl tych
-odległości (domyślnie 25.)
+odległości (domyślnie 25. percentyl)
 \begin{lstlisting}[style=pythonStyle, label={lst:radius_func}, caption={
-    Funkcja do obliczania promienia neutralności dla 25 percentyla.
+    Funkcja do obliczania promienia neutralności dla 25 percentyla
 }]
 def fit_neutral_radius(self, pred, center, pct=25, axis_w=(1, 1, 0)):
     w = np.asarray(axis_w)
@@ -231,7 +234,7 @@ def fit_neutral_radius(self, pred, center, pct=25, axis_w=(1, 1, 0)):
 Wgranie pliku zwraca natychmiast kod HTTP 202 Accepted z job\_id, nie blokując wątku serwera. 
 Parsowanie i komunikacja z NLP przez httpx.AsyncClient dzieją się w tle.
 \begin{lstlisting}[style=pythonStyle, label={lst:bg_tasks}, caption={
-    Sposób dodawania zadań do kolejki asynchronicznej.
+    Sposób dodawania zadań do kolejki asynchronicznej
 }]
 @router.post("/upload_epub", status_code=202)
 async def upload_epub(file: UploadFile, tasks: BackgroundTasks, session: SessionDep, sid: CookieDep):
@@ -242,7 +245,7 @@ async def upload_epub(file: UploadFile, tasks: BackgroundTasks, session: Session
 \subsection{Bezpieczeństwo strumieniowania i zapisu plików}
 Warstwa serwisowa pobiera pliki dzieląc je na fragmenty wraz z limitem do 50MB.
 \begin{lstlisting}[style=pythonStyle, label={lst:chunking}, caption={
-    Sposób podziału na fragmenty i zabezpieczenie przez zbyt dużymi plikami.
+    Sposób podziału na fragmenty i zabezpieczenie przed zbyt dużymi plikami
 }]
     ...
     size = 0
@@ -278,7 +281,7 @@ async def lifespan(app: FastAPI):
     except asyncio.CancelledError:
         pass
 \end{lstlisting}
-To co godzinę wywołuje funkcję periodic\_cleanup, aby usunąć wpisy starsze niż 3 dni.
+To, wywołuje funkcję periodic\_cleanup, aby usunąć wpisy starsze niż 3 dni.
 \begin{lstlisting}[style=pythonStyle]
 async def periodic_cleanup(day_number: int, interval_seconds: int = 3600):
     while True:
@@ -289,7 +292,7 @@ async def periodic_cleanup(day_number: int, interval_seconds: int = 3600):
         
         await asyncio.sleep(interval_seconds)
 \end{lstlisting}
-Która już bezpośrednio odnosi się do funkcji sprzątającej z \textit{database.py}.
+Funkcja ta już bezpośrednio odnosi się do funkcji sprzątającej z \textit{database.py}.
 \begin{lstlisting}[style=pythonStyle]
 def cleanup(day_number: int):
     with Session(engine) as session:
@@ -304,11 +307,11 @@ def cleanup(day_number: int):
         session.commit()
 \end{lstlisting}
 
-\subsection{Mechanizm obsługi Ciasteczek}
+\subsection{Mechanizm obsługi ciasteczek}
 Poprzez brak logowania użytkownicy rozpoznawani są za pomocą \textit{Cookies} (Ciasteczek),
-tworzonych przy otworzeniu strony. Następnie weryfikowane one są dla każdej transakcji.
+tworzonych przy otworzeniu strony. Następnie są one weryfikowane dla każdej transakcji.
 \begin{lstlisting}[style=pythonStyle, label={lst:cookies_init}, caption={
-    Tworzenie ciasteczek dla przeglądarki po uruchomieniu strony.
+    Tworzenie ciasteczek dla przeglądarki po uruchomieniu strony
 }]
 @router.post("/init")
 def init_session(response: Response, sid: str | None = Cookie(default=None, alias=COOKIE_NAME)):
@@ -326,7 +329,7 @@ def init_session(response: Response, sid: str | None = Cookie(default=None, alia
 Następnie ciasteczka są weryfikowane przez funkcję wstrzykiwaną w metody punktów końcowych za 
 pomocą funkcjonalności biblioteki FastAPI, \textit{Annotated}.
 \begin{lstlisting}[style=pythonStyle, label={lst:cookie_check}, caption={
-    Funkcja sprawdzająca nagłówek.
+    Funkcja sprawdzająca nagłówek
 }]
 def require_sid(sid: str | None = Cookie(default=None, alias=COOKIE_NAME)) -> str:
     if not sid or len(sid) < 32:
@@ -368,7 +371,7 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 W bazie danych jest przechowywany jeden model
 \begin{lstlisting}[style=pythonStyle, label={lst:book_model}, caption={
-    Reprezentacja modelu książki w bazie danych.
+    Reprezentacja modelu książki w bazie danych
 }]
 class BookStatus(str, Enum):
     QUEUED = "queued"
@@ -417,7 +420,7 @@ etykiety:
     Jeżeli $d(\mathbf{v}_i, \mathbf{c}_{\text{center}}) < r_{\text{neutral}}$, zdaniu przypisywana 
     jest etykieta \textit{neutral}, co zapobiega przypisywaniu skrajnych emocji do
     fragmentów o znikomym ładunku afektywnym.
-    \item \textbf{Przypisanie do najbliższego centroidu [\ref{fig:centroids}]:} Jeżeli punkt leży poza strefą neutralną, 
+    \item \textbf{Przypisanie do najbliższego centroidu (rys. \ref{fig:centroids}):} Jeżeli punkt leży poza strefą neutralną, 
     algorytm oblicza odległości euklidesowe do czterech przeskalowanych centroidów
     emocji bazowych $\mathcal{C} = \{\text{joy}, \text{sadness}, \text{tense}, \text{calm}\}$. 
     Zdanie otrzymuje etykietę centroidu, do którego odległość jest minimalna:
@@ -433,7 +436,7 @@ etykiety:
     \end{figure}
     \FloatBarrier
     Do predykcji emocji następnie używany jest najpopularniejszy wynik (calm), jego 
-    pewność (29\%), oraz margines względem drugiego najpopularniejszego nastroju (ok. 6 punktów procentowych).
+    pewność (29\%) oraz margines względem drugiego najpopularniejszego nastroju (ok. 6 punktów procentowych).
 \end{enumerate}
 
 \subsubsection{Statystyczna agregacja i estymacja pewności}
@@ -459,7 +462,7 @@ def decide_label(label_count: dict):
 \section{Przykłady testów jednostkowych, integracyjnych i \textit{end-to-end}}
 \subsection{Warstwa serwisowa}
 \begin{lstlisting}[style=pythonStyle, label={lst:backend_unit}, caption={
-    Przykład testów jednostkowych w backendzie.
+    Przykład testów jednostkowych w backendzie
 }]
 def test_decide_label_multiple_with_margin():
     top, p1, margin = decide_label({"joy": 0.7, "sadness": 0.3})
@@ -475,7 +478,7 @@ def test_decide_label_tie():
 \end{lstlisting}
 
 \begin{lstlisting}[style=pythonStyle, label={lst:backend_integ}, caption={
-    Przykład testów integracyjnych w backendzie.
+    Przykład testów integracyjnych w backendzie
 }]
 def test_upload_epub_success(client, session, monkeypatch):
     # Mock process_job background task to avoid executing external tools
@@ -510,7 +513,7 @@ def test_upload_epub_success(client, session, monkeypatch):
 
 \subsection{Warstwa NLP}
 \begin{lstlisting}[style=pythonStyle, label={lst:nlp_unit}, caption={
-    Przykład testów jednostkowych w kontenerze NLP.
+    Przykład testów jednostkowych w kontenerze NLP
 }]
 def test_fit_model_space_median():
     predictor = VADPredictor()
@@ -530,7 +533,7 @@ def test_fit_model_space_median():
 
 \subsection{Warstwa prezentacji}
 \begin{lstlisting}[style=typescriptStyle, label={lst:frontend_unit}, caption={
-    Przykład testów jednostkowych w warstwie prezentacji.
+    Przykład testów jednostkowych w warstwie prezentacji
 }]
 describe('formatFileName', () => {
   it('returns empty string for empty input', () => {
@@ -543,7 +546,7 @@ describe('formatFileName', () => {
 \end{lstlisting}
 
 \begin{lstlisting}[style=typescriptStyle, label={lst:frontend_integ}, caption={
-    Przykład testów integracyjnych dla warstwy prezentacji.
+    Przykład testów integracyjnych dla warstwy prezentacji
 }]
 describe('FileUpload', () => {
   beforeEach(() => {
@@ -559,7 +562,7 @@ describe('FileUpload', () => {
 \end{lstlisting}
 
 \begin{lstlisting}[style=typescriptStyle, label={lst:frontend_e2e}, caption={
-    Przykład testów end-to-end dla warstwy prezentacji.
+    Przykład testów end-to-end dla warstwy prezentacji
 }]
 test.describe.serial('Book Reader full-stack flow', () => {
   let page: Page;

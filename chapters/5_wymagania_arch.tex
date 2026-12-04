@@ -29,21 +29,21 @@ W~systemie wyróżniono dwie role użytkowników:
 \subsection{Główne funkcje}
 System udostępnia następujące funkcje:
 \begin{itemize}
-    \item wgranie książki w~formacie EPUB do biblioteki użytkownika,
-    \item automatyczna analiza emocjonalna całej książki po jej wgraniu,
-          wykonywana i~zapisywana wraz z~położeniem fragmentów w~tekście,
+    \item wgranie książki w~formacie EPUB do biblioteki użytkownika;
+    \item automatyczna analiza emocjonalna całej książki po jej wgraniu;
+          wykonywana i~zapisywana wraz z~położeniem fragmentów w~tekście;
     \item czytanie książki w~oknie przeglądarki internetowej wraz
-          z~nawigacją po rozdziałach
+          z~nawigacją po rozdziałach;
     \item automatyczny dobór utworu muzycznego odpowiadającego nastrojowi
-          aktualnie czytanego fragmentu
-    \item odtwarzanie muzyki z~płynnymi przejściami między utworami,
+          aktualnie czytanego fragmentu;
+    \item odtwarzanie muzyki z~płynnymi przejściami między utworami;
     \item sterowanie odtwarzaniem: pominięcie utworu, pauza oraz regulacja
-          głośności
+          głośności;
     \item zarządzanie katalogiem utworów i~modelami uczenia maszynowego
           przez Administratora.
 \end{itemize}
-W~obecnej wersji system obsługuje książki w~języku angielskim w formacie epub ze strony
-Standard E-books \cite{StandardEbooks}
+W~obecnej wersji system obsługuje książki w~języku angielskim w formacie EPUB ze strony
+Standard E-books~\cite{StandardEbooks}.
 
 \subsection{Główne komponenty i~ich współpraca}
 \begin{itemize}
@@ -121,7 +121,7 @@ Standard E-books \cite{StandardEbooks}
       \item[\textbf{PU3:}] Usunięcie książki z biblioteki przez użytkownika. 
       \item[\textbf{PU4:}] Otwarcie i lektura książki w specjalnym oknie.
       \item[\textbf{PU5:}] Nawigacja po stronach za pomocą odpowiednich przycisków lub menu po 
-      rozdziałach
+      rozdziałach.
       \item[\textbf{PU6:}] Automatyczne odtwarzanie i zmiana utworów w tle w
       oparciu o wykryty nastrój czytanej treści.
       \item[\textbf{PU7:}] Manualna regulacja głośności, wstrzymywanie odtwarzania
@@ -144,9 +144,9 @@ Standard E-books \cite{StandardEbooks}
 
 \subsubsection{PU6: Automatyczne odtwarzanie muzyki.}
 \begin{enumerate}
-      \item Po otworzeniu książki do czytania, do warstwy serwerowej wysyłane są indeksy aktualnych
+      \item Po otworzeniu książki do czytania do warstwy serwerowej wysyłane są indeksy aktualnych
       oraz przyszłych zdań.
-      \item Aplikacja serwerowa analizuje dane zdania i porównuje je  z wygenerowanymi wcześniej
+      \item Aplikacja serwerowa analizuje dane zdania i porównuje je z wygenerowanymi wcześniej
       wartościami emocji dla danego tekstu.
       \item Warstwa serwerowa zwraca etykietę emocji oraz jej tzw. pewność, na podstawie której
       dobierany jest utwór w warstwie prezentacji.
@@ -209,7 +209,7 @@ zostały przykłady budowy takich zapytań.
 \subsubsection{Budowa pliku \textit{book.json} (przeprocesowanej książki z formatu \textit{.epub})}
 \begin{lstlisting}[style=jsonStyle, caption={
             Przykład przeprocesowanej książki, tutaj: \textit{"At the Mountains of Madness"},
-            Autorstwa \textit{H. P. Lovecraft'a}\cite{MountainOfMadnessLovecrafr}
+            autorstwa \textit{H. P. Lovecrafta}~\cite{MountainOfMadnessLovecrafr}
 }, label={lst:json_processed}]
 {
   "metadata": {
@@ -239,7 +239,7 @@ zostały przykłady budowy takich zapytań.
 \subsubsection{Struktura pliku \textit{vad.json} (listy id z ich predykcjami)}
 \begin{lstlisting}[style=jsonStyle, caption={
       Plik zawiera predykcje \textit{VAD} dla każdego id zdania, obliczone centroidy dla etykiet, 
-      przesunięcie środka skali, oraz promień neutralności.
+      przesunięcie środka skali oraz promień neutralności.
 }, label={lst:json_vad}]
 {
     "meta": {
@@ -351,7 +351,7 @@ dłuższego oczekiwania wstępnego.
 \section{Metoda powiązania warstwy prezentacji z serwerem na dane}
 Warstwa prezentacji pobiera muzykę bezpośrednio ze statycznego serwera nginx. Aby mieć możliwość
 odtwarzania kolejnego utworu z tego samego nastroju, serwer przy starcie generuje plik 
-\textit{"manifest.json"} zawierający indeks utworów, serwowaną ścieżkę, oraz jego nastrój. Warstwa
+\textit{"manifest.json"} zawierający indeks utworów, serwowaną ścieżkę oraz jego nastrój. Warstwa
 prezentacji pobiera ten plik przy uruchomieniu w przeglądarce, a następnie używa go do śledzenia
 ostatnio odtwarzanych utworów. Dzięki takiemu rozwiązaniu obraz kontenera frontendu nie zawiera 
 plików audio, muzyka przechowywana jest wyłącznie w wolumenie serwera nginx. Pozwala to na łatwe 

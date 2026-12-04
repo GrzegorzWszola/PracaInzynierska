@@ -1,5 +1,5 @@
 \chapter{Podsumowanie}
-\section{Ocena realizacji założonych celów}
+\section{Efekty pracy}
 Główny cel pracy, polegający na zaprojektowaniu i implementacji aplikacji webowej integrującej 
 lekturę e-booków z dynamicznym doborem podkładu muzycznego na podstawie analizy emocjonalnej tekstu, 
 został w pełni zrealizowany. Powstały system oparto na założonym stosie technologicznym, a jego 
@@ -10,7 +10,7 @@ odtwarzaczem audio, dopasowując utwór do aktualnie czytanego fragmentu.
 
 Stos technologiczny zawiera warstwę prezentacji zrealizowaną w technologii React, z prostym
 interfejsem użytkownika ułatwiającym obsługę. System nie wymaga rejestracji kont, dlatego
-jako metodę rozróżnienia oraz utrzymania sesji zostały użyte ciasteczka przeglądarki.
+do rozróżniania i utrzymywania sesji wykorzystano ciasteczka przeglądarki.
 
 Warstwa serwerowa została oparta na frameworku FastAPI, co pozwoliło na w pełni asynchroniczną 
 obsługę zapytań oraz delegowanie czasochłonnych zadań (takich jak parsowanie plików EPUB i 
@@ -28,7 +28,7 @@ wykorzystania zasobów i zbędnych kosztów. Wydzielenie funkcjonalności do oso
 natomiast uruchamiać zasobochłonne zadania wyłącznie wtedy, gdy jest to potrzebne.
 
 \section{Napotkane wyzwania i trudności}
-Podczas tworzenia aplikacji napotkano kilka trudności związanych z implementacją
+Podczas tworzenia aplikacji napotkano kilka trudności związanych z implementacją:
 \begin{itemize}
     \item \textbf{Formatowanie i segmentacja tekstu}: Pliki \textit{.epub} są ustandaryzowane
     wyłącznie w zakresie sposobu ich odczytu, czyli struktury kontenera i zapisu treści
@@ -38,8 +38,8 @@ Podczas tworzenia aplikacji napotkano kilka trudności związanych z implementac
     zaprojektowanie własnego procesu segmentacji, w wyniku którego zawartość książki 
     jest przekształcana do formatu JSON z unikalnymi identyfikatorami rozdziałów, 
     akapitów i zdań.
-    \item \textbf{Złożoność mapowania emocji na dźwięki}: Mapowanie emocji z tekstu jest trudnym
-    problemem, z uwagi na ich subiektywną naturę. Ten sam fragment może być odmiennie
+    \item \textbf{Złożoność mapowania emocji na dźwięki}: Mapowanie emocji z tekstu jest trudne 
+    ze względu na ich subiektywną naturę. Ten sam fragment może być odmiennie
     odbierany przez różnych czytelników, a jego wydźwięk emocjonalny zależy od kontekstu,
     ironii, podtekstu czy wcześniejszych wydarzeń w fabule. Dodatkową trudność stanowi
     to, że emocje rzadko występują w postaci pojedynczych, jednoznacznych kategorii,
@@ -49,8 +49,8 @@ Podczas tworzenia aplikacji napotkano kilka trudności związanych z implementac
     kultury, gustu muzycznego i osobistych doświadczeń słuchacza.
     \item \textbf{Problem jednojęzyczności}: Większość dostępnych zbiorów danych możliwych do użycia
     do trenowania modeli, jak i same wstępnie wytrenowane modele używają języka angielskiego. 
-    Stworzenie systemu wielojęzycznego wymagałoby tłumaczenia tekstu do predykcji, co dodałoby
-    dodatkowe miejsce krytyczne oraz możliwie zaszumiło predykcję. 
+    Stworzenie systemu wielojęzycznego wymagałoby tłumaczenia tekstu do predykcji, co
+    zwiększyłoby szum wyników.
 \end{itemize}
 
 \section{Kierunki dalszego rozwoju}

@@ -1,7 +1,7 @@
 \chapter{Modele uczenia maszynowego i eksperymenty}
 Dobór odpowiedniego modelu uczenia maszynowego ma duży wpływ na jakość ostatecznej predykcji, dlatego
 przeprowadzenie odpowiednich eksperymentów i sprawdzenie jakości inferencji 
-(ang.~\textit{inference}) jest istotnym czynnikiem późniejszego działania aplikacji. 
+(ang.~\textit{inference}) ma istotne znaczenie dla późniejszego działania aplikacji. 
 
 \section{Analiza możliwości i wybór modelu}
 Rozważono dwa sposoby przewidywania wartości VAD:
@@ -49,12 +49,12 @@ sprawdzi się w budowanej aplikacji.
 
 \subsection{Plan eksperymentów}
 \subsubsection{Środowisko testowe}
-Badania były wykonywane w środowisku WSL (Windows Subsystem for Linux), komputerze o
+Badania były wykonywane w środowisku WSL (Windows Subsystem for Linux) na komputerze o
 podanej specyfikacji:
 \begin{itemize}
-    \item Procesor: AMD Ryzen 7 9800x3D
-    \item Karta graficzna: AMD Radeon 9070xt
-    \item 32GB pamięci RAM DDR5 (20GB przypisane do WSL)
+    \item Procesor: AMD Ryzen 7 9800x3D;
+    \item Karta graficzna: AMD Radeon 9070xt;
+    \item 32GB pamięci RAM DDR5 (20GB przypisane do WSL).
 \end{itemize}
 
 Testy przeprowadzono za pomocą skryptów w języku Python.
@@ -169,7 +169,7 @@ czy dobrany nastrój mieści się w tej samej ćwiartce co nastrój tekstu.
 
 \subsection{Modele osadzeń}
 Do porównania wybrano trzy modele osadzeń zdań dostępne w bibliotece
-Sentence Transformers: all-MiniLM-L6-v2 (sekcja~\ref{sec:all_miniml}),
+Sentence Transformers~\cite{sentence_transformer_docs}: all-MiniLM-L6-v2 (sekcja~\ref{sec:all_miniml}),
 all-mpnet-base-v2 (sekcja~\ref{sec:all_mpnet}) oraz bge-base-en-v1.5
 (sekcja~\ref{sec:bge_base}). Wybór oparto na ich popularności, otwartej
 dostępności oraz zróżnicowaniu rozmiaru. Modele różnią się architekturą, danymi treningowymi, 
@@ -184,7 +184,7 @@ Jeden z mniejszych i lżejszych modeli z rodziny
 transformacji pojedynczych zdań oraz krótkich paragrafów. Jako bazowy model został użyty 
 \textit{nreimers/MiniLM-L6-H384-uncased}~\cite{wang2020minilm}, który następnie został 
 dostrojony na miliardzie par treningowych (pary jednostek tekstowych mające pokazać modelowi 
-powiązania semantyczne). Dane na których został dostrojony to głównie komentarze z portalu 
+powiązania semantyczne). Dane, na których został dostrojony to głównie komentarze z portalu 
 \textit{Reddit} (ok. $70\%$), dlatego domena językowa nie jest idealna dla rozwiązywanego problemu.
 
 Model przyjmuje zdanie (do $256$ tokenów, dłuższy tekst jest obcinany) i zamienia je
@@ -192,15 +192,16 @@ na wektor $384$ liczb zmiennoprzecinkowych, który jest wejściem dla modeli
 regresyjnych. Dużym atutem tego modelu jest jego szybkość w porównaniu z innymi wspomnianymi 
 modelami (tabela \ref{tab:sentece_trans_comp}), gdzie wykazuje niższy czas o ok. $56\%$ od mpnet 
 (sekcja all-mpnet-base-v2 [\ref{sec:all_mpnet}]) i o ok. $37\%$ od bge (sekcja bge-base-en-v1.5 [\ref{sec:bge_base}]),
-cehuje się również o ok. $50\%$ niższym zużyciem pamięci RAM oraz ok. $70\%$ niższym zużyciem pamięci VRAM 
+charakteryzuje się również o ok. $50\%$ niższym zużyciem pamięci RAM oraz ok. $70\%$ niższym 
+zużyciem pamięci VRAM 
 niż obydwa porównywane modele. 
 
 \subsubsection{all-mpnet-base-v2}
 \label{sec:all_mpnet}
-Większy model bazowany na \textit{microsoft/mpnet-base}, podobnie do \textit{MiniLm-L6} został
+Większy model oparty na \textit{microsoft/mpnet-base}, podobnie do \textit{MiniLm-L6} został
 dostrojony na miliardzie par treningowych~\cite{mpnet}, jednak pozwala on na wejście dłuższych form 
 (384 znaki przed ucięciem), oraz na wyjściu podaje wektor $768$ liczb zmiennoprzecinkowych, co 
-poprawia precyzje modeli regresyjnych kosztem czasu działania (tabela~\ref{tab:sentece_trans_comp}).
+poprawia precyzję modeli regresyjnych kosztem czasu działania (tabela~\ref{tab:sentece_trans_comp}).
 
 W eksperymentach (tabela~\ref{tab:embedding_quality_comp}) model
 all-mpnet-base-v2 z regresją Ridge osiągnął CCC równe $0{,}5932$, czyli
@@ -288,8 +289,8 @@ nastroju zdania.
 
 Wersja DeBERTaV3~\cite{he2023debertav3improvingdebertausing} zachowuje tę
 architekturę, ale zmienia sposób wstępnego uczenia. Zamiast przewidywania
-zamaskowanych tokenów zastosowano zadanie wykrywania zastąpionych tokenów (ang.\
-\textit{replaced token detection})~\cite{clark2020electra}, w którym model dla
+zamaskowanych tokenów zastosowano metodę wykrywania zastąpionych tokenów (ang.\
+\textit{replaced token detection})~\cite{clark2020electra}, w której model dla
 każdego tokenu zdania ocenia, czy jest oryginalny, czy podstawiony. Sygnał uczący
 pochodzi wtedy ze wszystkich pozycji, a nie tylko z zamaskowanych, co zwiększa
 efektywność uczenia. Dodatkowo zastosowano współdzielenie osadzeń z rozdzieleniem
@@ -415,7 +416,7 @@ Uzasadnia to także wydzielenie modułu NLP do osobnego kontenera.
 
 Uzyskane wyniki dają dobrą bazę pod dalsze prace, jednak nie rozwiązują
 problemu w całości. Wartość quadrant F1 na poziomie $0{,}6242$ oznacza, że model
-wciąż w istotnej części przypadków wskazuje niewłaściwą ćwiartkę nastroju. Samo przewidzenie 
+wciąż w znacznej części przypadków wskazuje niewłaściwą ćwiartkę nastroju. Samo przewidzenie 
 wartości VAD jest ponadto tylko jednym z etapów doboru muzyki: kolejnym jest przypisanie
 utworów do ćwiartek nastroju oraz logika decyzyjna (progowanie), która ograniczy
 zbyt częste zmiany ścieżki dźwiękowej przy niepewnych predykcjach.

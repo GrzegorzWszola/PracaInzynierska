@@ -23,6 +23,7 @@
 \RequirePackage{newtxmath}
 \RequirePackage{microtype} % Poprawia optyczny wygląd tekstu
 \RequirePackage{tabularx}
+\RequirePackage{emptypage}
 
 %%% 3. GEOMETRIA I GRAFIKA
 \RequirePackage{geometry}
@@ -288,7 +289,7 @@
   \end{titlepage}
   \normalfont
   \cleardoublepage
-  \pagestyle{empty}
+  \pagestyle{plain}
 }
 
 \newenvironment{abstracts}{}{\selectlanguage{polish}\clearpage}
@@ -305,10 +306,10 @@
 \newcommand{\SpisTresci}{
   \clearpage
   \addtocontents{toc}{\protect\thispagestyle{empty}} 
-  \pagestyle{empty} 
+  \pagestyle{plain} 
   \tableofcontents
   \clearpage
-  \pagestyle{empty}
+  \pagestyle{plain}
 }
 
 %% WSTAWIENIE METADANYCH DO PLIKU PDF

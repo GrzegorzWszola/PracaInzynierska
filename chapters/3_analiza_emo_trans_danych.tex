@@ -12,7 +12,7 @@ pogorszenia wyników, które często trudno wykryć.
                     \caption[Przestrzeń afektywna rozpięta przez trzy wymiary VAD wraz z położeniem sześciu
                     podstawowych emocji Ekmana]{Przestrzeń afektywna rozpięta przez trzy wymiary VAD wraz z
                     położeniem sześciu podstawowych emocji Ekmana, wyznaczonym przez Russella i Mehrabiana. Źródło:
-                    \cite{buechel-hahn-2017-emobank}, na podstawie:~\cite{russel_james_evidence}}
+                   ~\cite{buechel-hahn-2017-emobank}, na podstawie:~\cite{russel_james_evidence}}
     \label{fig:vad_representation}
 \end{figure}
 
@@ -23,8 +23,8 @@ jak przyjemna lub nieprzyjemna jest dana emocja, pobudzenie (ang. \textit{arousa
 aktywuje ona organizm, a dominacja (ang. \textit{dominance}) w jakim stopniu osoba odczuwa
 kontrolę nad sytuacją. Dzięki temu można odróżnić emocje podobne pod względem walencji i
 pobudzenia, np. gniew (wysoka dominacja) od strachu (niska dominacja). W skrócie pozwala opisać
-emocje jako punkt w trójwymiarowym ciągłym systemie, gdzie osiami są właśnie te parametry
-\cite{vad_description}.
+emocje jako punkt w trójwymiarowym ciągłym systemie, gdzie osiami są właśnie te 
+parametry~\cite{vad_description}.
 
 Podejście wymiarowe ma kilka przewag nad modelami dyskretnymi, w których emocji przypisuje się
 jedną z ustalonych etykiet. Ze względu na ciągłość skali VAD pozwala opisać nie tylko konkretną
@@ -74,7 +74,7 @@ co może negatywnie wpłynąć na wynik modelu.
           EmoBank przed i po filtrowaniu. SE07 oznacza korpus nagłówków prasowych
           z zadania SemEval-2007 (\textit{Affective Text}), a MASC zróżnicowany
           gatunkowo podzbiór korpusu OANC (\textit{Manually Annotated Sub-Corpus}).
-          Źródło: \cite{buechel-hahn-2017-emobank}.}
+          Źródło:~\cite{buechel-hahn-2017-emobank}.}
   \label{tab:emobank_genres}
   \begin{tabular}{llrr}
     \toprule
@@ -138,23 +138,23 @@ wartości neutralnej, szczególnie dla pobudzenia i dominacji. Wersja druga
   \centering
   \includegraphics[width=0.8\linewidth]{figures/3/vad_score.png}
   \caption[Rozkłady wartościowości, pobudzenia i dominacji (VAD) dla trzech
-          metod mapowania etykiet na wartości VAD.]
+          metod mapowania etykiet na wartości VAD]
           {Rozkłady wartościowości, pobudzenia i dominacji (VAD) dla trzech
           metod mapowania etykiet na wartości VAD. Linia przerywana oznacza wartość
-          neutralną~(0,5). Źródło:~\cite[s.~9776]{piper-budac-2025-cr4}.}
+          neutralną~(0,5). Źródło:~\cite[s.~9776]{piper-budac-2025-cr4}}
   \label{fig:distribution_VAD}
 \end{figure}
 
 \FloatBarrier
 Do trenowania modelu autorzy zalecają użycie wersji drugiej (SBERT oraz etykiety użytkowników) w
-przypadku wartościowości (ang. \textit{valence}), oraz pierwszej (mapowania za pomocą leksykonu) 
+przypadku wartościowości (ang. \textit{valence}) oraz pierwszej (mapowania za pomocą leksykonu) 
 wersji dla pobudzenia (ang. \textit{arousal}) oraz dominacji (ang. \textit{dominance}):
 \textit{„Rekomendujemy użycie NRC dla zadań z pobudzeniem oraz dominacją, jednak dla 
 bardziej zbalansowanego przewidywania wartościowości polecamy predykcje NRCBERT”} (tłum.~własne)
 ~\cite[s.~9776]{piper-budac-2025-cr4}. Podczas badań każdy z badanych mógł opisać dane zdanie
 więcej niż jedną emocją, dlatego dla trenowania swojego modelu kilka adnotacji w ramach jednego
 zdania przez jednego badanego musiało zostać uśrednionych. Według zaleceń autorów do trenowania
-modelu zostały użyte BERT\_V, oraz A i D pochodzące z NRC. Finalny zbiór danych użyty do trenowania,
+modelu zostały użyte BERT\_V oraz A i D pochodzące z NRC. Finalny zbiór danych użyty do trenowania,
 testowania i porównania modeli wyglądał następująco:
 
 \begin{table}[htbp]
@@ -197,8 +197,8 @@ podzieleniu zbioru na standardowe podzbiory daje:
 \section{Wnioski i ograniczenia}
 Do dalszych prac wybrano zbiór CR4-NarrEmote. Jego zaletą jest pochodzenie
 tekstów, czyli literatura narracyjna, bliska domenie aplikacji, oraz większy
-rozmiar po przygotowaniu danych ($38\,209$ wobec $10\,063$ wierszy). Do porównania użyto również
-badania jakości z modeli na podstawie metryk wspomnianych w (sekcji~\ref{sec:metrics}). Jak widać
+rozmiar po przygotowaniu danych ($38\,209$ wobec $10\,063$ wierszy). Do porównania wykorzystano 
+również wyniki oceny jakości modeli na podstawie metryk wspomnianych w sekcji~\ref{sec:metrics}. Jak widać
 CR4-narr ma lepsze wyniki w większości z badanych metryk (tabela~\ref{tab:results_cr4} oraz 
 tabela~\ref{tab:results_emobank}). Zbiór GoEmotions pominięto, ponieważ jego etykiety to dyskretne
 kategorie emocji, a nie wymiary VAD, co wymagałoby dodatkowej konwersji.
@@ -250,7 +250,7 @@ kategorie emocji, a nie wymiary VAD, co wymagałoby dodatkowej konwersji.
 \begin{table}[htbp]
     \centering
     \small
-    \caption{Porównanie cech leksykonowych i osadzeń Sentence Transformer (średnia z wymiarów V, A, D).}
+    \caption{Porównanie cech leksykonowych i osadzeń Sentence Transformer (średnia z wymiarów V, A, D)}
     \begin{tabular}{l c c c c c}
         \toprule
         \textbf{Cechy / regresor} & \textbf{MAE} & \textbf{Pearson} & \textbf{CCC} & \textbf{std\_ratio} & \textbf{quadrant F1} \\

@@ -1,39 +1,42 @@
 \chapter{Wstęp}
 \label{chapt:Wstep}
 
-Podczas czytania książek uwaga czytelnika przykuwana jest przez sam tekst, jednak na ostateczne doświadczenie lektury wpływa wiele czynników, które na pierwszy rzut oka mogą wydawać się niepowiązane. Jednym z takich elementów jest muzyka towarzysząca czytaniu, może ona nadać ton, pogłębić odczuwany smutek lub dać poczucie lepszej immersji w świat dzieła. Celem pracy jest stworzenie systemu wspomagającego przeżywanie lektury poprzez automatyczny dobór muzyki na podstawie analizy emocjonalnej tekstu z wykorzystaniem uczenia maszynowego.
+Podczas czytania książek uwaga czytelnika przykuwana jest przez sam tekst, jednak na ostateczne doświadczenie lektury wpływa wiele czynników, które na pierwszy rzut oka mogą wydawać się niepowiązane. Jednym z takich elementów jest muzyka towarzysząca czytaniu. Może ona nadać ton, pogłębić odczuwany smutek lub dać poczucie lepszej immersji w świat dzieła. Celem pracy jest stworzenie systemu wspomagającego przeżywanie lektury poprzez automatyczny dobór muzyki na podstawie analizy emocjonalnej tekstu z wykorzystaniem uczenia maszynowego.
 
 \section{Cel pracy}
-Opracowanie i realizacja aplikacji webowej przeznaczonej do lektury e-booków, która w sposób
+Celem pracy jest opracowanie i realizacja aplikacji webowej przeznaczonej do lektury e-booków, która w sposób
 zautomatyzowany personalizuje doświadczenia użytkownika poprzez dobór podkładu muzycznego
 pasującego do nastroju aktualnie odtwarzanego fragmentu tekstu. System umożliwi analizę treści w
 czasie rzeczywistym, wykorzystując modele uczenia maszynowego do klasyfikacji emocjonalnej tekstu
 i dynamicznego sterowania odtwarzaczem audio. Zastosowanie do implementacji rozwiązania
-nowoczesnych technologii (React.js, FastAPI/Python), architektury REST API oraz kontenerów
-Docker, co zapewni skalowalność systemu i ułatwi jego wdrożenie.
+nowoczesnych technologii (React.js~\cite{React}, FastAPI/Python~\cite{fastapi}), architektury 
+REST API~\cite{restapi-fielding,restapi-rfc9110} oraz kontenerów Docker~\cite{docker}, 
+zapewni skalowalność systemu i ułatwi jego wdrożenie.
 
 \section{Aspekt inżynierski}
-Projekt oraz implementacja uniwersalnej aplikacji do odczytu e-booków umożliwiającej automatyczny
-dobór muzyki ambientowej w zależności od aktualnie prezentowanej treści. Realizacja pełnego stosu
-technologicznego (full-stack) systemu: warstwy prezentacji (technologia React.js lub alternatywna) -
-zapewnia interfejs czytnika obsługujący formaty EPUB; logiki biznesowej (technologia
-FastAPI/Python) - integruje potok przetwarzania języka naturalnego (NLP), w którym model DeBERTa
-dokonuje ekstrakcji cech tekstu (embedding) oraz przypisuje mu określony nastrój; warstwy danych - 
-optymalizacja wydajności aplikacji poprzez udostępnianie informacji o utworach w relacyjnej bazie SQLite, natomiast plików
-audio za pośrednictwem wydajnego serwera statycznego Nginx. Podejmowanie decyzji o zmianie
-ścieżki dźwiękowej na podstawie analizy statystycznej wyjścia modelu (thresholding) oraz dokonanej
-oceny poziomu emocjonalnego aktualnie odtwarzanego fragmentu tekstu (eliminacja zbyt częstych
-zmian muzyki). Wdrożenie systemu z użyciem technologii Docker oraz środowiska Docker Compose
-(izolacja usług i ułatwienie zarządzania zależnościami). Weryfikacja poprawności działania aplikacji z
-wykorzystaniem testów jednostkowych, integracyjnych i funkcjonalnych E2E. Analiza wyników testów
-oraz wnioski. 
+Aspekt inżynierski obejmuje projekt oraz implementację uniwersalnej aplikacji do odczytu 
+e-booków umożliwiającej automatyczny dobór muzyki ambientowej w zależności od aktualnie 
+prezentowanej treści. Zrealizowano pełny stos technologiczny (full-stack) systemu złożonego z:
+warstwy prezentacji (technologia React.js lub alternatywna) - zapewnia interfejs czytnika 
+obsługujący formaty EPUB~\cite{epub33}, logiki biznesowej (technologia FastAPI/Python) - integruje 
+potok przetwarzania języka naturalnego (NLP), w którym model DeBERTa~\cite{deberta_v3_base} dokonuje 
+ekstrakcji cech tekstu (embedding) oraz przypisuje mu określony nastrój, warstwy danych - 
+optymalizacja wydajności aplikacji poprzez udostępnianie informacji o utworach w relacyjnej bazie 
+SQLite~\cite{sqlite}, natomiast plików audio za pośrednictwem wydajnego serwera statycznego 
+Nginx~\cite{nginx}. Zapewniono podejmowanie decyzji o zmianie ścieżki dźwiękowej na podstawie 
+analizy statystycznej wyjścia modelu (thresholding) oraz dokonanej oceny poziomu emocjonalnego
+aktualnie odtwarzanego fragmentu tekstu (eliminacja zbyt częstych zmian muzyki). Wdrożono system z 
+użyciem technologii Docker oraz środowiska Docker Compose (izolacja usług i ułatwienie zarządzania 
+zależnościami). Przeprowadzono weryfikację poprawności działania aplikacji z wykorzystaniem testów 
+jednostkowych, integracyjnych i funkcjonalnych E2E. Przedstawiono wnioski z testów. 
 
 \section{Wykorzystanie narzędzi sztucznej inteligencji}
-W trakcie realizacji pracy wykorzystano duże modele językowe Claude Sonnet (Anthropic) oraz Gemini (Google) jako
-wsparcie w procesie tworzenia oprogramowania i redagowania dokumentacji. Narzędzia te pełniły rolę asystenta
-programisty (\textit{pair programming}) i były wykorzystywane do wyszukiwania informacji technicznych, nauki
-wzorców projektowych, implementacji scenariuszy testowych, tworzenia podstawowych komponentów
-oraz formalizacji konceptów matematycznych użytych w potoku danych.
+W trakcie realizacji pracy wykorzystano duże modele językowe Claude Sonnet 
+(Anthropic)~\cite{anthropic_docs} oraz Gemini (Google)~\cite{gemini_docs} jako wsparcie w procesie 
+tworzenia oprogramowania i redagowania dokumentacji. Narzędzia te pełniły rolę asystenta
+programisty (\textit{pair programming}) i były wykorzystywane do wyszukiwania informacji 
+technicznych, nauki wzorców projektowych, implementacji scenariuszy testowych, tworzenia 
+podstawowych komponentów oraz formalizacji konceptów matematycznych użytych w potoku danych.
 
 \section{Zakres i układ pracy}
 Zakres pracy obejmuje analizę rynku czytników, przygotowanie zbiorów
@@ -44,6 +47,6 @@ muzyką.
 Praca składa się z dziewięciu rozdziałów i jest podzielona na dwie części. Pierwsza część zawiera
 głównie różnego rodzaju analizy i skupia się na badaniach i wiedzy teoretycznej. Druga część zawiera
 opis architektury, plan oraz implementację aplikacji. Całość zamyka omówienie przeprowadzonych 
-testów oraz podsumowanie zrealizowanych celów.
+testów oraz podsumowanie efektów pracy.
 
 

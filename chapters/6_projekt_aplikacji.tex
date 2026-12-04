@@ -1,5 +1,5 @@
 \chapter{Projekt aplikacji}
-Aplikacja zbudowana jest w środowisku Docker \cite{docker} i składa się z czterech kontenerów w 
+Aplikacja zbudowana jest w środowisku Docker~\cite{docker} i składa się z czterech kontenerów w 
 architekturze trójwarstwowej, uzupełnionej o oddzielny serwis NLP (ang. Natural Language
 Processing) odpowiadający za działanie modelu uczenia maszynowego. Wydzielenie serwisu NLP z 
 warstwy serwisowej podyktowane jest względami ekonomicznymi: lekkie serwisy wymagające
@@ -16,8 +16,8 @@ osobno, na wydajniejszym sprzęcie uruchamianym wyłącznie na potrzeby przetwar
 
 
 \section{Warstwa prezentacji (Front-end)}
-Warstwa prezentacji zbudowana jest przy użyciu biblioteki React \cite{React} z językiem TypeScript.
-Do budowania i~pakowania aplikacji wykorzystano narzędzie Vite \cite{Vite}, które umożliwia 
+Warstwa prezentacji zbudowana jest przy użyciu biblioteki React~\cite{React} z językiem TypeScript.
+Do budowania i~pakowania aplikacji wykorzystano narzędzie Vite~\cite{Vite}, które umożliwia 
 parametryzację procesu budowania za pomocą zmiennych środowiskowych --- adres serwera API oraz 
 serwera muzycznego przekazywane są do aplikacji w~czasie budowania obrazu Docker jako argumenty 
 \textit{VITE\_API\_URL}, \textit{VITE\_MUSIC\_ORIGIN} oraz \textit{VITE\_MANIFEST}.
@@ -58,9 +58,9 @@ za pośrednictwem komponentu nadrzędnego \textit{App}. Czytnik przekazuje
 w~górę poprzez wywołanie zwrotne \textit{onVisibleSentences} listę 
 identyfikatorów zdań aktualnie widocznej strony wraz z~dwoma kolejnymi 
 stronami (bufor \textit{lookahead}). Komponent \textit{App} przesyła te 
-identyfikatory do backendu wywołując endpoint 
+identyfikatory do backendu, wywołując endpoint 
 \textit{POST~\allowbreak/predictions/\{job\_id\}}, a~otrzymaną odpowiedź 
- zawierającą etykietę nastroju, pewność klasyfikacji oraz margines 
+zawierającą etykietę nastroju, pewność klasyfikacji oraz margines 
 przewagi przekazuje do odtwarzacza jako właściwość \textit{prediction}. 
 Dzięki takiemu podziałowi czytnik i~odtwarzacz pozostają od siebie niezależne 
 i~nie komunikują się bezpośrednio.
@@ -115,7 +115,7 @@ mikroserwisem (w tym przekroczenie czasu odpowiedzi) kończy proces ze statusem
 \begin{figure}[htbp]
     \center
     \includegraphics[width=\linewidth]{figures/6/component_diagram.png}
-    \caption{Diagram stanów dla procesowania książki}
+    \caption{Diagram stanów dla przetwarzania książki}
     \label{fig:book_states}
 \end{figure}
 
@@ -161,7 +161,7 @@ w~tekście.
 
 Następnie moduł adaptuje przestrzeń emocjonalną do specyfiki analizowanej 
 książki. Wartości referencyjne czterech podstawowych kategorii emocji pobrano 
-ze słownika \textit{NRC VAD Lexicon} \cite{VDA-leksykon} (tabela~\ref{tab:emotion_table}). 
+ze słownika \textit{NRC VAD Lexicon}~\cite{VDA-leksykon} (tabela~\ref{tab:emotion_table}). 
 Na podstawie mediany oraz rozstępu percentylowego predykcji dla całej książki 
 wyznaczany jest środek układu oraz współczynnik skalowania, za pomocą których 
 bazowe wektory leksykonu są transformowane w~dynamiczne centroidy nastroju.
@@ -205,8 +205,8 @@ fragment pochodzi z utworu z gatunku horroru.
 
 \section{Środowisko uruchomieniowe i konteneryzacja}
 W celu zapewnienia powtarzalności środowiska wykonawczego oraz łatwości
-wdrożenia, system został w całości skonteneryzowany przy użyciu platformy
-Docker \cite{docker} oraz narzędzia Docker Compose. Całość podzielono na
+wdrożenia system został w całości skonteneryzowany przy użyciu platformy
+Docker~\cite{docker} oraz narzędzia Docker Compose. Całość podzielono na
 cztery współpracujące ze sobą usługi: interfejs użytkownika
 (\textit{frontend}), serwer aplikacyjny (\textit{backend}), moduł uczenia
 maszynowego (\textit{nlp}) oraz serwer plików statycznych i

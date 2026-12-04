@@ -1,29 +1,29 @@
 \chapter{Testowanie aplikacji}
-We wszystkich modułach zastosowane zostały testy jednostkowe, w warstwie serwisowej oraz prezentacji
+We wszystkich modułach stworzono testy jednostkowe, w warstwie serwisowej oraz prezentacji
 zostały zastosowane również testy integracyjne. Dla sprawdzenia komunikacji i poprawności 
 przesyłanych danych pomiędzy modułami zastosowano również rozwiązanie end-to-end od 
-\textit{Playwright} \cite{playwright}. 
+\textit{Playwright}~\cite{playwright}. 
 
-\section{Przebieg i wyniki dla testów jednostkowych i integracyjnych}
-Implementacja w warstwie serwerowej oraz kontenerze NLP, jest stworzona za pomocą biblioteki 
-\textit{pytest} \cite{pytest}.
+\section{Przebieg testów jednostkowych i integracyjnych}
+Implementacje w warstwie serwerowej oraz kontenerze NLP wykonano za pomocą biblioteki 
+\textit{pytest}~\cite{pytest}.
 
 \begin{figure}[htbp]
     \center
     \includegraphics[width=\linewidth]{figures/8/konsola.png}
-    \caption{Przykładowe uruchomienie komendy pytest dla warstwy serwerowej.}
+    \caption{Przykładowe uruchomienie komendy pytest dla warstwy serwerowej}
     \label{fig:pytest_run}
 \end{figure}
 
 \subsection{Warstwa serwerowa}
 Środowisko skonfigurowane jest za pomocą pliku \textit{conftest.py}, gdzie zadeklarowane są
 \textit{fixtures} umożliwiające przygotowanie i posprzątanie środowiska, tworzy również tzw. atrapy
-(mock), wykonujące podstawione funkcje na potrzeby testów np. \textit{TestClient} potrafiący
-wywoływać zapytania api. 
+(mock), wykonujące podstawione funkcje na potrzeby testów, np. \textit{TestClient} potrafiący
+wywoływać zapytania API. 
 \subsubsection{Testy jednostkowe}
 Opisane są w czterech plikach
 \begin{lstlisting}[style=pythonStyle, label={lst:unit_backend_files}, caption={
-    Opis plików testowych dla testów jednostkowych.
+    Opis plików testowych dla testów jednostkowych
 }]
 # Weryfikuje mechanizm automatycznego usuwania nieaktywnych danych.
 tests/unit/test_database_cleanup.py ...     
@@ -39,7 +39,7 @@ tests/unit/test_vad_math.py .......
 \subsubsection{Testy integracyjne}
 Również opisane są w czterech plikach odpowiedzialnych za różne części systemu
 \begin{lstlisting}[style=pythonStyle, label={lst:integ_backend_files}, caption={
-    Opis plików testowych dla testów integracyjnych.
+    Opis plików testowych dla testów integracyjnych
 }]
 # Weryfikuje pełny cykl życia książki: upload pliku EPUB, sprawdzanie
 # statusu, pobieranie wyniku, listowanie oraz usuwanie zadania.
@@ -62,7 +62,7 @@ i niewymagane do samych testów. Mock tworzony jest również dla samego modelu,
 fizycznie być wgrywany podczas przeprowadzania testu.
 
 \begin{lstlisting}[style=pythonStyle, label={lst:nlp_test_files}, caption={
-    Opis plików testowych dla kontenera NLP.
+    Opis plików testowych dla kontenera NLP
 }]
 # Testuje kalibrację przestrzeni VAD: wyznaczanie centrum modelu,
 # dopasowanie centroidów emocji oraz obliczanie promienia 
@@ -78,7 +78,7 @@ W przypadku nieudanego testu, narzędzie pytest pokazuje dokładny błąd oraz o
 \begin{figure}[htbp]
     \center
     \includegraphics[width=\linewidth]{figures/8/konsola_blad.png}
-    \caption{Konsola pokazująca błąd w teście.}
+    \caption{Konsola pokazująca błąd w teście}
     \label{fig:console_error}
 \end{figure}
 
@@ -86,7 +86,7 @@ W przypadku nieudanego testu, narzędzie pytest pokazuje dokładny błąd oraz o
 \begin{figure}[htbp]
     \center
     \includegraphics[width=\linewidth]{figures/8/konsola_front.png}
-    \caption{Przykładowe uruchomienie komendy vitest run dla warstwy prezentacji.}
+    \caption{Przykładowe uruchomienie komendy vitest run dla warstwy prezentacji}
     \label{fig:vitest_run}
 \end{figure}
 
@@ -95,7 +95,7 @@ W warstwie prezentacji testy jednostkowe zrealizowano z użyciem biblioteki
 
 Ogólna konfiguracja dodana została do pliku \textit{vite.config.ts} 
 \begin{lstlisting}[style=typescriptStyle, label={lst:config_front_test}, caption={
-    Plik konfiguracyjny dla aplikacji w warstwie prezentacji.
+    Plik konfiguracyjny dla aplikacji w warstwie prezentacji
 }]
 export default defineConfig({
   plugins: [
@@ -116,12 +116,12 @@ export default defineConfig({
 
 \subsubsection{Testy jednostkowe}
 \begin{lstlisting}[style=pythonStyle, label={lst:unit_test_frontend}, caption={
-    Opis plików testowych dla testów jednostkowych warstwy prezentacji.
+    Opis plików testowych dla testów jednostkowych warstwy prezentacji
 }]
 # Testuje klienta HTTP: poprawność budowania URL, dołączanie nagłówka
 # credentials oraz obsługę błędu podczas inicjalizacji sesji.
 tests/unit/api.test.ts (5 tests) 5ms
-# Weryfikuje formatowanie nazw plików EPUB usuwanie rozszerzenia,
+# Weryfikuje formatowanie nazw plików, EPUB usuwanie rozszerzenia,
 # zamianę separatorów na spacje oraz kapitalizację słów.
 tests/unit/formatFileName.test.ts (7 tests) 4ms
 # Testuje hook odpytujący serwer o status zadań: pomijanie
@@ -132,7 +132,7 @@ tests/unit/useJobPolling.test.ts (5 tests) 26ms
 
 \subsubsection{Testy integracyjne}
 \begin{lstlisting}[style=pythonStyle, label={lst:integ_test_frontend}, caption={
-    Opis plików testowych dla testów integracyjnych warstwy prezentacji.
+    Opis plików testowych dla testów integracyjnych warstwy prezentacji
 }]
 # Testuje komponent wgrywania pliku: stan przycisku Upload,
 # wyświetlanie nazwy pliku, wywołanie callbacku po pomyślnym
@@ -149,17 +149,17 @@ tests/integration/MusicPlayer.test.tsx (7 tests) 60ms
 \begin{figure}[htbp]
     \center
     \includegraphics[width=\linewidth]{figures/8/konsola_front_blad.png}
-    \caption{Przykładowe uruchomienie komendy vitest run dla warstwy prezentacji z błędem.}
+    \caption{Przykładowe uruchomienie komendy vitest run dla warstwy prezentacji z błędem}
     \label{fig:vitest_run_fail}
 \end{figure}
 
 \section{Testy end-to-end}
-Testy end-to-end zostały stworzone dla sprawdzenia połączenia między kontenerami oraz poprawności
+Testy end-to-end zaprojektowano w celu sprawdzenia połączenia między kontenerami oraz poprawności
 przesyłanych danych. Aplikacja musi być uruchomiona, w przeciwnym razie natychmiast zgłoszony zostanie błąd.
 
-Narzędziem implementacyjnym jest \textit{Playwright} \cite{playwright}, który pozwala na nagranie
+Narzędziem implementacyjnym jest \textit{Playwright}~\cite{playwright}, który pozwala na nagranie
 bądź napisanie kolejnych kroków testu, stworzenie raportu HTML czy nawet zobaczenie na żywo 
-wykonywanych działań. Przykład kroku testu end-to-end został podany w [\ref{lst:frontend_e2e}].
+wykonywanych działań. Przykład kroku testu end-to-end został podany w listingu [\ref{lst:frontend_e2e}].
 
 \begin{figure}[htbp]
     \center
